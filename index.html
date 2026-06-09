@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Modern - Dita Aulia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #FF8A00;
+            --primary-hover: #E07A00;
+            --bg-color: #FAFAFA;
+            --card-bg: #FFFFFF;
+            --text-color: #333333;
+            --text-muted: #666666;
+            --soft-orange: #FFF5EB;
+            --gform-purple: #673AB7;
+            --cert-blue: #0284c7;
+            --cert-bg: #f0f9ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* NAVBAR */
+        header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+        }
+
+        .logo { font-weight: 700; font-size: 1.2rem; }
+        .logo span { color: var(--primary-color); }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            margin: 0 12px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        nav a:hover, nav a.active { color: var(--primary-color); }
+
+        .btn-hire {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-hire:hover { background: var(--primary-hover); transform: scale(1.05); }
+
+        /* CONTAINER */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; width: 100%; }
+
+        section { padding: 140px 0 80px 0; min-height: 100vh; display: flex; align-items: center; }
+
+        /* HERO SECTION */
+        .hero-wrapper { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .hero-text { flex: 1; padding-right: 50px; }
+        .hero-text h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 15px; line-height: 1.2; }
+        .hero-text h1 span { color: var(--primary-color); }
+        .hero-text p { color: var(--text-muted); margin-bottom: 30px; line-height: 1.6; font-size: 1.1rem; }
+
+        .hero-image { flex: 1; display: flex; justify-content: center; }
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1 / 1; 
+            border-radius: 50%;  
+            object-fit: cover;   
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* ABOUT ME */
+        .about-content { width: 100%; text-align: center; }
+        .about-content h2 { font-size: 3rem; font-weight: 700; margin-bottom: 15px; color: var(--text-color); }
+        .about-desc { color: var(--text-muted); font-size: 1.1rem; max-width: 900px; margin: 0 auto 40px auto; line-height: 1.7; }
+        
+        .about-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 30px; 
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        .about-box { 
+            background: var(--card-bg); 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02); 
+            border-top: 4px solid var(--primary-color);
+        }
+        .about-box-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .about-box-header i { font-size: 1.8rem; color: var(--primary-color); }
+        .about-box-header h3 { font-size: 1.3rem; font-weight: 600; }
+        .about-box p { color: var(--text-muted); line-height: 1.7; font-size: 1rem; margin-bottom: 4px; }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 35px;
+            border-radius: 35px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(255, 138, 0, 0.2);
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+        /* HEADERS */
+        .section-title { text-align: center; font-size: 2.8rem; margin-bottom: 10px; font-weight: 700; }
+        .section-title span { color: var(--primary-color); }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 60px; font-size: 1.1rem; }
+        
+        .sub-section-header { 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            margin: 50px 0 30px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--soft-orange);
+        }
+        .sub-section-header i { font-size: 1.8rem; }
+        .sub-section-header h3 { font-size: 1.6rem; color: #333; font-weight: 600; }
+
+        /* GRID SYSTEM */
+        .modern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            width: 100%;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(255, 138, 0, 0.1); }
+
+        .video-box { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000; }
+        .video-box iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+        .gform-header { 
+            background: linear-gradient(135deg, #7e57c2, #5e35b1); 
+            height: 140px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #fff; 
+            font-size: 3.2rem; 
+        }
+
+        /* CERTIFICATE HEADER BACKGROUND */
+        .cert-header {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 3.2rem;
+        }
+
+        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-body h4 { font-size: 1.2rem; margin-bottom: 8px; color: #222; font-weight: 600; }
+        .card-body p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; }
+
+        .btn-action {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .btn-vid { background: #fef2f2; color: #dc2626; border: 1px solid #fee2e2; }
+        .btn-vid:hover { background: #fee2e2; }
+        
+        .btn-gf { background: #f5f3ff; color: var(--gform-purple); border: 1px solid #ede9fe; margin-top: 15px; }
+        .btn-gf:hover { background: #ede9fe; }
+        
+        .btn-cert { background: var(--cert-bg); color: var(--cert-blue); border: 1px solid #e0f2fe; margin-top: 15px; }
+        .btn-cert:hover { background: #e0f2fe; }
+
+        /* CONTACT SECTION */
+        .contact-content { width: 100%; text-align: center; }
+        .contact-content h2 { font-size: 3rem; font-weight: 700; margin-bottom: 15px; color: var(--text-color); }
+        .contact-content h2 span { color: var(--primary-color); }
+        .contact-desc { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto 50px auto; line-height: 1.7; }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .social-card {
+            background: #fff;
+            padding: 35px 25px;
+            border-radius: 24px;
+            text-decoration: none;
+            color: var(--text-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .social-card i { font-size: 2.5rem; transition: 0.3s; }
+        .social-card h4 { font-size: 1.1rem; font-weight: 600; }
+        .social-card p { color: var(--text-muted); font-size: 0.85rem; word-break: break-all; }
+
+        .social-card.wa i { color: #25D366; }
+        .social-card.ig i { color: #E1306C; }
+        .social-card.yt i { color: #FF0000; }
+        .social-card.mail i { color: #EA4335; }
+
+        .social-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+        .social-card.wa:hover { background: #f6fff9; border-color: #25D366; }
+        .social-card.ig:hover { background: #fff5f7; border-color: #E1306C; }
+        .social-card.yt:hover { background: #fff5f5; border-color: #FF0000; }
+        .social-card.mail:hover { background: #fff5f4; border-color: #EA4335; }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 968px) {
+            header { width: 95%; padding: 15px 20px; }
+            nav { display: none; }
+            .hero-wrapper { flex-direction: column; text-align: center; gap: 40px; }
+            .hero-text { padding-right: 0; }
+            .hero-text h1 { font-size: 2.8rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .social-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        }
+
+        @media (max-width: 520px) {
+            .social-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Welcome To My<span>Portofolio</span></div>
+        <nav>
+            <a href="#beranda" class="active">Home</a>
+            <a href="#tentang">About</a>
+            <a href="#tugas">Tasks</a>
+            <a href="#sertifikat">Certificates</a>
+            <a href="#kontak">Contact</a>
+        </nav>
+        <a href="https://wa.me/6282350423539" class="btn-hire" target="_blank">Chat Me</a>
+    </header>
+
+    <section id="beranda">
+        <div class="container">
+            <div class="hero-wrapper">
+                <div class="hero-text">
+                    <h1>Hi, I'm <span>DITA AULIA</span></h1>
+                    <p>Portofolio digital yang didedikasikan untuk mendokumentasikan seluruh hasil karya, tugas kreatif, dan proyek interaktif selama masa perkuliahan.</p>
+                    <a href="#tentang" class="btn-primary">Kenali Saya Lebih Dalam</a>
+                </div>
+                <div class="hero-image">
+                    <img src="dita.jpg" alt="Foto Profil Saya">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" style="background-color: var(--soft-orange);">
+        <div class="container">
+            <div class="about-content">
+                <h2>About Me</h2>
+                <p class="about-desc">
+                    Sebagai mahasiswa yang berfokus di dunia digital, saya memanfaatkan portofolio ini untuk mendokumentasikan proses belajar dan pencapaian akademis saya. Melalui platform ini dan YouTube, saya membagikan hasil pengerjaan tugas kuliah serta proyek kreatif sebagai bukti integrasi ilmu teori ke dalam karya nyata.
+                </p>
+                
+                <div class="about-grid">
+                    <div class="about-box">
+                        <div class="about-box-header">
+                            <i class="fas fa-user-graduate"></i>
+                            <h3>Status Pendidikan</h3>
+                        </div>
+                        <p>Jalur Masuk: SNBP (2025)</p>
+                        <p>Dosen PA: Dwi Wahyudi, M.Ed.</p>
+                    </div>
+
+                    <div class="about-box">
+                        <div class="about-box-header">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>Riwayat Pendidikan</h3>
+                        </div>
+                        <p>• SMAN 1 LEMONG</p>
+                        <p>• SMPN 23 KRUI</p>
+                        <p>• SDN 1 LEMONG</p>
+                    </div>
+                </div>
+
+                <a href="#tugas" class="btn-primary">Lihat Karya & Tugas</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tugas">
+        <div class="container">
+            <h2 class="section-title">Pengerjaan <span>Tugas</span></h2>
+            <p class="section-subtitle">Koleksi hasil kerja terbaik saya dalam bentuk Video dan Formulir Interaktif.</p>
+            
+            <div class="sub-section-header">
+                <i class="fab fa-youtube" style="color: red;"></i>
+                <h3>9 Video Projek YouTube</h3>
+            </div>
+            
+            <div class="modern-grid">
+                <div class="card">
+                    <div class="video-box"><iframe src="https://www.youtube.com/embed/7xuPlfH6_UU" allowfullscreen></iframe></div>
+                    <div class="card-body">
+                        <h4>Video Project #1</h4>
+                        <p>Persamaan Misteri Pada Kuis 1</p>
+                        <a href="https://youtu.be/7xuPlfH6_UU" class="btn-action btn-vid" target="_blank">Watch on YT</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="video-box"><iframe src="https://www.youtube.com/embed/z32SawH-nks" allowfullscreen></iframe></div>
+                    <div class="card-body">
+                        <h4>Video Project #2</h4>
+                        <p>Transformasi 2D Pada Kuis 2</p>
+                        <a href="https://youtu.be/z32SawH-nks" class="btn-action btn-vid" target="_blank">Watch on YT</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="video-box"><iframe src="https://www.youtube.com/embed/BA71Kl0Rd38" allowfullscreen></iframe></div>
+                    <div class="card-body">
+                        <h4>Video Project #3</h4>
+                        <p>Algoritma Pemotongan Garis Pada Kuis 3</p>
+                        <a href="https://youtu.be/BA71Kl0Rd38" class="btn-action btn-vid" target="_blank">Watch on YT</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="video-box"><iframe src="https://www.youtube.com/embed/BGvZaI9Sm9Y" allowfullscreen></iframe></div>
+                    <div class="card-body">
+                        <h4>Video Project #4</h4>
+                        <p>Algoritma Pemotongan Poligon Pada Kuis 4</p>
+                        <a href="https://youtu.be/BGvZaI9Sm9Y" class="btn-action btn-vid" target="_blank">Watch on YT</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="video-box"><iframe src="https://www.youtube.com/embed/u-nen4wjVp0" allowfullscreen></iframe></div>
+                    <div class="card-body">
+                        <h4>Video Project #5</h4>
+                        <p>Penjelasan Tugas Pembuatan Soal 1</p>
+                        <a href="https://youtu.be/u-nen4wjVp0" class="btn-action btn-vid" target="_blank">Watch on YT</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="video-box"><iframe src="https://www.youtube.com/embed/D-EuqVOT4jE" allowfullscreen></iframe></div>
+                    <div class="card-body">
+                        <h4>Video Project #6</h4>
+                        <p>Penjelasan Tugas Pembuatan Soal 2</p>
+                        <a href="https://youtu.be/D-EuqVOT4jE" class="btn-action btn-vid" target="_blank">Watch on YT</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="video-box"><iframe src="https://www.youtube.com/embed/w0gjmeCQRHw" allowfullscreen></iframe></div>
+                    <div class="card-body">
+                        <h4>Video Project #7</h4>
+                        <p>Penjelasan Tugas Pembuatan Soal 3</p>
+                        <a href="https://youtu.be/w0gjmeCQRHw" class="btn-action btn-vid" target="_blank">Watch on YT</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="video-box"><iframe src="https://www.youtube.com/embed/d2YOl3AvXHw" allowfullscreen></iframe></div>
+                    <div class="card-body">
+                        <h4>Video Project #8</h4>
+                        <p>Penjelasan Tugas Pembuatan Soal 4</p>
+                        <a href="https://youtu.be/d2YOl3AvXHw" class="btn-action btn-vid" target="_blank">Watch on YT</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="video-box"><iframe src="https://www.youtube.com/embed/1AAzHy19H78" allowfullscreen></iframe></div>
+                    <div class="card-body">
+                        <h4>Video Project #9</h4>
+                        <p>Penjelasan Tugas Pembuatan Soal 5</p>
+                        <a href="https://youtu.be/1AAzHy19H78" class="btn-action btn-vid" target="_blank">Watch on YT</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sub-section-header" style="margin-top: 60px;">
+                <i class="fas fa-file-signature" style="color: var(--gform-purple);"></i>
+                <h3>5 Tugas Pembuatan Soal (Google Form)</h3>
+            </div>
+            
+            <div class="modern-grid">
+                <div class="card">
+                    <div class="gform-header"><i class="fab fa-google"></i></div>
+                    <div class="card-body">
+                        <h4>Soal Grafkom01 2513025007</h4>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdiH3IcLTMgPws1oXU_XuI_STPpg3I5Qft9k7nsKZL0GqkJTw/viewform?usp=sharing&ouid=104205360356804025410" class="btn-action btn-gf" target="_blank">Open Form</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="gform-header"><i class="fab fa-google"></i></div>
+                    <div class="card-body">
+                        <h4>Soal Grafkom02 2513025007</h4>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdOabYdwWEo0LCJgAsj8ZIvoFhToTm_YRBIGBkfTBPTEx0NBg/viewform?usp=sharing&ouid=104205360356804025410" class="btn-action btn-gf" target="_blank">Open Form</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="gform-header"><i class="fab fa-google"></i></div>
+                    <div class="card-body">
+                        <h4>Soal Grafkom03 2513025007</h4>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfpn5-7N__8W2zxi1bL9FBWqZqQPrZIUWAhSQbNc7mGTBZQqQ/viewform?usp=sharing&ouid=104205360356804025410" class="btn-action btn-gf" target="_blank">Open Form</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="gform-header"><i class="fab fa-google"></i></div>
+                    <div class="card-body">
+                        <h4>Soal Grafkom04 2513025007</h4>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd97SxoNUJZVQtjwYJaASr7EatGdQ4iWTLFr_IGuGjIHoLDJg/viewform?usp=sharing&ouid=104205360356804025410" class="btn-action btn-gf" target="_blank">Open Form</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="gform-header"><i class="fab fa-google"></i></div>
+                    <div class="card-body">
+                        <h4>Soal Grafkom05 2513025007</h4>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSf6ml7GeCc_YtgogTY5eBgd_NhvdLMqgURSZh84Z_P7D5-Kxw/viewform?usp=sharing&ouid=104205360356804025410" class="btn-action btn-gf" target="_blank">Open Form</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sertifikat">
+        <div class="container">
+            <h2 class="section-title">Sertifikat <span>& Prestasi</span></h2>
+            <p class="section-subtitle">Dokumentasi sertifikasi resmi, pelatihan, serta pencapaian kompetensi yang telah diraih.</p>
+            
+            <div class="modern-grid">
+                <div class="card">
+                    <div class="cert-header"><i class="fas fa-award"></i></div>
+                    <div class="card-body">
+                        <h4>Sertifikat #1</h4>
+                        <a href="DICODING.jpg" class="btn-action btn-cert" target="_blank">Lihat Sertifikat</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="cert-header"><i class="fas fa-award"></i></div>
+                    <div class="card-body">
+                        <h4>Sertifikat #2</h4>
+                        <a href="sertifikat robotika .png" class="btn-action btn-cert" target="_blank">Lihat Sertifikat</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="cert-header"><i class="fas fa-award"></i></div>
+                    <div class="card-body">
+                        <h4>Sertifikat #3</h4>
+                        <a href="SERTOFIKAT KULAH TAMU 2026.pdf" class="btn-action btn-cert" target="_blank">Lihat Sertifikat</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="cert-header"><i class="fas fa-award"></i></div>
+                    <div class="card-body">
+                        <h4>Sertifikat #4</h4>
+                        <a href="DITA AULIA  sertifikat dosen tamu pti 2025 (1).pdf" class="btn-action btn-cert" target="_blank">Lihat Sertifikat</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="cert-header"><i class="fas fa-award"></i></div>
+                    <div class="card-body">
+                        <h4>Sertifikat #5</h4>
+                        <a href="LKA 2025.jpg" class="btn-action btn-cert" target="_blank">Lihat Sertifikat</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="cert-header"><i class="fas fa-award"></i></div>
+                    <div class="card-body">
+                        <h4>Sertifikat #6</h4>
+                        <a href="Dita Aulia LKMM TD 2025.pdf" class="btn-action btn-cert" target="_blank">Lihat Sertifikat</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="cert-header"><i class="fas fa-award"></i></div>
+                    <div class="card-body">
+                        <h4>Sertifikat #7</h4>
+                        <a href="PANITIA ANIVERSAY FORMATIF 2025.pdf" class="btn-action btn-cert" target="_blank">Lihat Sertifikat</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="cert-header"><i class="fas fa-award"></i></div>
+                    <div class="card-body">
+                        <h4>Sertifikat #8</h4>
+                        <a href="Kepemudaan.png" class="btn-action btn-cert" target="_blank">Lihat Sertifikat</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="cert-header"><i class="fas fa-award"></i></div>
+                    <div class="card-body">
+                        <h4>Sertifikat #9</h4>
+                        <a href="DITA AULIA_ KWARDA X MAFINDO LAMPUNG 2026 (1).pdf" class="btn-action btn-cert" target="_blank">Lihat Sertifikat</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" style="background-color: var(--soft-orange);">
+        <div class="container">
+            <div class="contact-content">
+                <h2>Connect <span>With Me</span></h2>
+                <p class="contact-desc">Silakan hubungi atau ikuti sosial media saya di bawah ini untuk berdiskusi, bekerja sama, atau sekadar berteman.</p>
+                
+                <div class="social-grid">
+                    <a href="https://wa.me/6282350423539" class="social-card wa" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        <h4>WhatsApp</h4>
+                        <p>+62 823-5042-3539</p>
+                    </a>
+
+                    <a href="https://www.instagram.com/dtaauliaa._" class="social-card ig" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                        <h4>Instagram</h4>
+                        <p>@dtaauliaa._</p>
+                    </a>
+
+                    <a href="https://youtube.com/@ditaaaaaaaa" class="social-card yt" target="_blank">
+                        <i class="fab fa-youtube"></i>
+                        <h4>YouTube</h4>
+                        <p>@ditaaaaaaaa</p>
+                    </a>
+
+                    <a href="mailto:auliaalpata@gmail.com" class="social-card mail">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>ditaaulia@gmail.com</p> 
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
